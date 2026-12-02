@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="Mô hình lưu trữ: SQLite WAL, File nguồn và Snapshot trong RAM">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="480" fill="#FFFFFF"/>
+<rect x="24" y="20" width="620" height="440" rx="8" fill="#F7F7F7" stroke="#888888" stroke-width="1.2"/>
+<text x="36" y="41" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">Cơ sở dữ liệu SQLite WAL (data/app.sqlite3)</text>
+<rect x="674" y="20" width="262" height="196" rx="8" fill="#F7F7F7" stroke="#888888" stroke-width="1.2"/>
+<text x="686" y="41" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">Hệ thống tệp (Disk)</text>
+<rect x="674" y="240" width="262" height="220" rx="8" fill="#F7F7F7" stroke="#888888" stroke-width="1.2"/>
+<text x="686" y="261" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">Snapshot trong RAM (Bất biến)</text>
+<rect x="46" y="58" width="250" height="104" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<rect x="46" y="58" width="250" height="30" rx="4" fill="#EFEFEF" stroke="#111111" stroke-width="1.5"/>
+<rect x="47" y="84" width="248" height="5" fill="#EFEFEF"/>
+<line x1="46" y1="88" x2="296" y2="88" stroke="#111111" stroke-width="1.2"/>
+<text x="56" y="78" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">sessions</text>
+<text x="56" y="105" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">id (PK)</text>
+<text x="56" y="127" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">title (≤ 80 ký tự)</text>
+<text x="56" y="149" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">created_at · updated_at</text>
+<rect x="340" y="58" width="282" height="104" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<rect x="340" y="58" width="282" height="30" rx="4" fill="#EFEFEF" stroke="#111111" stroke-width="1.5"/>
+<rect x="341" y="84" width="280" height="5" fill="#EFEFEF"/>
+<line x1="340" y1="88" x2="622" y2="88" stroke="#111111" stroke-width="1.2"/>
+<text x="350" y="78" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">SDK Session Tables (Agents SDK)</text>
+<text x="350" y="105" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">Lưu raw items theo session_id</text>
+<text x="350" y="127" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">User · Assistant · Tool call/output</text>
+<text x="350" y="149" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">Chỉ commit lượt hoàn chỉnh</text>
+<rect x="46" y="198" width="250" height="148" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<rect x="46" y="198" width="250" height="30" rx="4" fill="#EFEFEF" stroke="#111111" stroke-width="1.5"/>
+<rect x="47" y="224" width="248" height="5" fill="#EFEFEF"/>
+<line x1="46" y1="228" x2="296" y2="228" stroke="#111111" stroke-width="1.2"/>
+<text x="56" y="218" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">documents</text>
+<text x="56" y="245" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">id (PK)</text>
+<text x="56" y="267" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">file_name · media_type</text>
+<text x="56" y="289" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">status (processing|ready|failed|deleting)</text>
+<text x="56" y="311" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">overview · chunk_count · error</text>
+<text x="56" y="333" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">created_at · updated_at</text>
+<rect x="340" y="198" width="282" height="148" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<rect x="340" y="198" width="282" height="30" rx="4" fill="#EFEFEF" stroke="#111111" stroke-width="1.5"/>
+<rect x="341" y="224" width="280" height="5" fill="#EFEFEF"/>
+<line x1="340" y1="228" x2="622" y2="228" stroke="#111111" stroke-width="1.2"/>
+<text x="350" y="218" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">chunks (ON DELETE CASCADE)</text>
+<text x="350" y="245" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">document_id (FK) · chunk_id (PK)</text>
+<text x="350" y="267" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">refs_json (vd: [&quot;pp. 1-2&quot;])</text>
+<text x="350" y="289" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">text (≤ 1.024 token)</text>
+<text x="350" y="311" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">embedding (BLOB float32)</text>
+<text x="350" y="333" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">embedding_dim (vd: 1024)</text>
+<rect x="46" y="360" width="576" height="104" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<rect x="46" y="360" width="576" height="30" rx="4" fill="#EFEFEF" stroke="#111111" stroke-width="1.5"/>
+<rect x="47" y="386" width="574" height="5" fill="#EFEFEF"/>
+<line x1="46" y1="390" x2="622" y2="390" stroke="#111111" stroke-width="1.2"/>
+<text x="56" y="380" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">document_jobs</text>
+<text x="56" y="407" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">id (PK) · document_id · operation (ingest | reindex | delete)</text>
+<text x="56" y="429" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">state (queued | running | succeeded | failed | cancelled) · attempts · next_attempt_at</text>
+<text x="56" y="451" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111">error · created_at · started_at · finished_at</text>
+<rect x="694" y="58" width="222" height="62" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="805.0" y="78.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">data/uploads/&lt;doc_id&gt;</text>
+<text x="805.0" y="96.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">File gốc đã commit</text>
+<text x="805.0" y="110.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Dùng để download / retry</text>
+<rect x="694" y="134" width="222" height="62" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="805.0" y="154.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">data/staging/</text>
+<text x="805.0" y="172.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">File tạm khi upload/parse</text>
+<text x="805.0" y="186.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Tự dọn khi khởi động lại</text>
+<rect x="694" y="278" width="222" height="162" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="805.0" y="313.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">IndexSnapshot</text>
+<text x="805.0" y="331.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">documents: tuple (ready)</text>
+<text x="805.0" y="345.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">chunks: tuple</text>
+<text x="805.0" y="359.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">vectors: ndarray (read-only)</text>
+<text x="805.0" y="373.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">lexical: bm25s.BM25</text>
+<text x="805.0" y="387.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555"></text>
+<text x="805.0" y="401.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Dựng lại từ SQLite khi restart</text>
+<text x="805.0" y="415.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">(không gọi lại model Embed)</text>
+<polyline points="296,102 340,102" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="318" y="94" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">1 : N</text>
+<polyline points="296,268 340,268" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="318" y="260" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">1 : N</text>
+<polyline points="171,344 171,360" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="622,278 694,340" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<text x="658" y="295" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">Rebuild</text>
+<polyline points="644,165 694,92" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<text x="664" y="120" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">1 : 1</text>
+</svg>

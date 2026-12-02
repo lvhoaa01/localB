@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-label="Pipeline truy vấn Hybrid RAG trong search_documents">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="320" fill="#FFFFFF"/>
+<rect x="24" y="122" width="156" height="76" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="102.0" y="149.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Truy vấn từ Agent</text>
+<text x="102.0" y="167.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">1–3 queries</text>
+<text x="102.0" y="181.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Lọc theo file_ids</text>
+<rect x="224" y="48" width="196" height="72" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="322.0" y="73.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Nhánh 1: Từ khóa (BM25)</text>
+<text x="322.0" y="91.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">bm25s trên Snapshot RAM</text>
+<text x="322.0" y="105.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Lấy tối đa 24 đoạn</text>
+<rect x="224" y="196" width="196" height="72" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="322.0" y="221.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Nhánh 2: Ngữ nghĩa (Vector)</text>
+<text x="322.0" y="239.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Embed :8081 + Cosine</text>
+<text x="322.0" y="253.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Lấy tối đa 24 đoạn</text>
+<rect x="468" y="122" width="156" height="76" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="546.0" y="149.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Gộp hạng (RRF)</text>
+<text x="546.0" y="167.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">1 / (60 + rank)</text>
+<text x="546.0" y="181.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Chọn tối đa 16 ứng viên</text>
+<rect x="666" y="122" width="130" height="76" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="731.0" y="149.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Reranker</text>
+<text x="731.0" y="167.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">HTTP :8082</text>
+<text x="731.0" y="181.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Chấm điểm lại</text>
+<rect x="834" y="122" width="106" height="76" rx="6" fill="#EFEFEF" stroke="#111111" stroke-width="1.5"/>
+<text x="887.0" y="149.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Top 5 đoạn</text>
+<text x="887.0" y="167.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Kèm file_name</text>
+<text x="887.0" y="181.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">&amp; refs (trang)</text>
+<polyline points="180,148 202,148 202,84 224,84" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="180,172 202,172 202,232 224,232" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="420,84 444,84 444,148 468,148" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="420,232 444,232 444,172 468,172" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="624,160 666,160" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="796,160 834,160" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="480" y="298" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" font-weight="400" fill="#555555">Toàn bộ phép tính BM25 và nhân ma trận Cosine chạy ngoài event loop (rag_cpu_workers = 2)</text>
+</svg>

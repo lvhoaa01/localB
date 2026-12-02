@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Tổng quan kiến trúc hệ thống Local RAG Chatbot">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="560" fill="#FFFFFF"/>
+<rect x="30" y="112" width="900" height="278" rx="8" fill="#F7F7F7" stroke="#888888" stroke-width="1.2"/>
+<text x="42" y="133" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">Ứng dụng FastAPI (1 ASGI worker — src/main.py)</text>
+<rect x="52" y="148" width="412" height="222" rx="8" fill="#FFFFFF" stroke="#888888" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="64" y="169" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">① Luồng Chat &amp; Truy vấn (Agent + RAG)</text>
+<rect x="494" y="148" width="414" height="222" rx="8" fill="#FFFFFF" stroke="#888888" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="506" y="169" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">② Luồng Tài liệu &amp; Ingestion (Chạy nền)</text>
+<rect x="30" y="420" width="420" height="120" rx="8" fill="#F7F7F7" stroke="#888888" stroke-width="1.2"/>
+<text x="42" y="441" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">Lưu trữ cục bộ (Không cần DB ngoài)</text>
+<rect x="480" y="420" width="450" height="120" rx="8" fill="#F7F7F7" stroke="#888888" stroke-width="1.2"/>
+<text x="492" y="441" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">3 Model Services (llama.cpp qua HTTP)</text>
+<rect x="280" y="20" width="400" height="54" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="480.0" y="43.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Trình duyệt (Web UI)</text>
+<text x="480.0" y="61.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">3 vùng: Session (trái) · Chat (giữa) · Tài liệu (phải)</text>
+<rect x="74" y="184" width="368" height="54" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="258.0" y="207.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">AgentService (OpenAI Agents SDK)</text>
+<text x="258.0" y="225.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Session lock · 2 tool chỉ-đọc · SSE stream</text>
+<rect x="74" y="258" width="174" height="54" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="161.0" y="281.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">RagService</text>
+<text x="161.0" y="299.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">BM25 · Vector · RRF</text>
+<rect x="268" y="258" width="174" height="54" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="355.0" y="281.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">SnapshotStore</text>
+<text x="355.0" y="299.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">RAM bất biến (read-only)</text>
+<rect x="516" y="184" width="176" height="54" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="604.0" y="207.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">DocumentService</text>
+<text x="604.0" y="225.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Upload · Retry · Delete</text>
+<rect x="712" y="184" width="176" height="54" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="800.0" y="207.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">DocumentWorker</text>
+<text x="800.0" y="225.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">1 job/lần · Progress %</text>
+<rect x="516" y="266" width="372" height="54" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="702.0" y="289.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">LiteParse Subprocess (dùng 1 lần)</text>
+<text x="702.0" y="307.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">OCR tiếng Việt · Markdown · Chunk ≤ 1.024 token</text>
+<rect x="52" y="456" width="200" height="64" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="152.0" y="477.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">SQLite WAL</text>
+<text x="152.0" y="495.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">data/app.sqlite3</text>
+<text x="152.0" y="509.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">sessions · docs · chunks · jobs</text>
+<rect x="272" y="456" width="156" height="64" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="350.0" y="477.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">File nguồn</text>
+<text x="350.0" y="495.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">data/uploads/</text>
+<text x="350.0" y="509.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">data/staging/</text>
+<rect x="500" y="456" width="126" height="64" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="563.0" y="477.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">LLM :8080</text>
+<text x="563.0" y="495.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Chat · Tools</text>
+<text x="563.0" y="509.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Overview</text>
+<rect x="642" y="456" width="126" height="64" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="705.0" y="477.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Embed :8081</text>
+<text x="705.0" y="495.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">bge-m3</text>
+<text x="705.0" y="509.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Vector 1024-d</text>
+<rect x="784" y="456" width="126" height="64" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="847.0" y="477.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Rerank :8082</text>
+<text x="847.0" y="495.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">bge-reranker</text>
+<text x="847.0" y="509.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Top 16 → 5</text>
+<polyline points="480,74 480,112" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="525" y="97" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">JSON &amp; SSE</text>
+<polyline points="161,238 161,258" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="355,238 355,258" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="248,285 268,285" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<polyline points="692,211 712,211" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="800,238 800,266" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="516,211 476,211 476,398 350,398 350,456" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="415" y="393" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">Lưu file</text>
+<polyline points="152,390 152,456" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="105" y="412" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">SQLite WAL</text>
+<polyline points="563,390 563,456" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="536" y="412" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">HTTP</text>
+<polyline points="705,390 705,456" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="678" y="412" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">HTTP</text>
+<polyline points="847,390 847,456" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="820" y="412" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">HTTP</text>
+<text x="258" y="350" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" font-weight="400" fill="#555555">Mỗi lượt chat giữ nguyên 1 snapshot cố định</text>
+<text x="701" y="350" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" font-weight="400" fill="#555555">Publication nguyên tử dưới publication_lock</text>
+</svg>

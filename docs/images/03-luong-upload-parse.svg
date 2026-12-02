@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-label="Luồng upload, parse tài liệu và công bố nguyên tử">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="430" fill="#FFFFFF"/>
+<rect x="24" y="20" width="912" height="130" rx="8" fill="#F7F7F7" stroke="#888888" stroke-width="1.2"/>
+<text x="36" y="41" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">Pha 1 — Tiếp nhận tức thì (Request HTTP không chờ parse)</text>
+<rect x="24" y="180" width="912" height="224" rx="8" fill="#F7F7F7" stroke="#888888" stroke-width="1.2"/>
+<text x="36" y="201" font-family="Inter, Roboto, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">Pha 2 — DocumentWorker chạy nền (1 job tại một thời điểm · cập nhật tiến độ %)</text>
+<rect x="44" y="62" width="150" height="64" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="119.0" y="90.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">1. Upload file</text>
+<text x="119.0" y="108.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">POST /api/documents</text>
+<rect x="228" y="62" width="178" height="64" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="317.0" y="83.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">2. Validate &amp; Staging</text>
+<text x="317.0" y="101.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Tên · MIME · ≤ 25 MiB</text>
+<text x="317.0" y="115.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">data/staging/</text>
+<rect x="440" y="62" width="178" height="64" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="529.0" y="83.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">3. Atomic Move</text>
+<text x="529.0" y="101.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">os.replace() vào</text>
+<text x="529.0" y="115.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">data/uploads/&lt;id&gt;</text>
+<rect x="652" y="62" width="150" height="64" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="727.0" y="83.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">4. Ghi SQLite</text>
+<text x="727.0" y="101.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">status = processing</text>
+<text x="727.0" y="115.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">job = queued</text>
+<rect x="828" y="62" width="92" height="64" rx="6" fill="#EFEFEF" stroke="#111111" stroke-width="1.5"/>
+<text x="874.0" y="90.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">202</text>
+<text x="874.0" y="108.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Accepted</text>
+<rect x="44" y="226" width="156" height="72" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="122.0" y="251.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">10% · Parse &amp; OCR</text>
+<text x="122.0" y="269.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">LiteParse subprocess</text>
+<text x="122.0" y="283.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Markdown · ≤ 1024 tok</text>
+<rect x="226" y="226" width="156" height="72" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="304.0" y="251.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">40% · Overview</text>
+<text x="304.0" y="269.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">LLM :8080</text>
+<text x="304.0" y="283.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Tóm tắt ≤ 300 từ</text>
+<rect x="408" y="226" width="156" height="72" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="486.0" y="251.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">70–90% · Embed</text>
+<text x="486.0" y="269.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Embed :8081</text>
+<text x="486.0" y="283.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Batch 32 chunks</text>
+<rect x="590" y="226" width="156" height="72" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+<text x="668.0" y="251.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">95% · Stage &amp; Build</text>
+<text x="668.0" y="269.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Lưu chunks SQLite</text>
+<text x="668.0" y="283.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Dựng Snapshot mới</text>
+<rect x="772" y="226" width="148" height="72" rx="6" fill="#EFEFEF" stroke="#111111" stroke-width="1.5"/>
+<text x="846.0" y="251.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">100% · Publish</text>
+<text x="846.0" y="269.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">status = ready</text>
+<text x="846.0" y="283.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Đổi Snapshot RAM</text>
+<rect x="44" y="332" width="410" height="52" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="249.0" y="354.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Khôi phục sau crash (Startup Recovery)</text>
+<text x="249.0" y="372.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Job đang &#x27;running&#x27; tự về &#x27;queued&#x27; · Lỗi tạm thời retry tối đa 3 lần</text>
+<rect x="486" y="332" width="434" height="52" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="703.0" y="354.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Xóa tài liệu an toàn (Durable Delete)</text>
+<text x="703.0" y="372.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#555555">Đánh dấu &#x27;deleting&#x27; → Dựng Snapshot bỏ file → Xóa DB → Xóa file gốc</text>
+<polyline points="194,94 228,94" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="406,94 440,94" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="618,94 652,94" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="802,94 828,94" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="200,262 226,262" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="382,262 408,262" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="564,262 590,262" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="746,262 772,262" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<polyline points="727,126 727,165 122,165 122,226" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="425" y="160" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">Đánh thức worker (wake)</text>
+</svg>

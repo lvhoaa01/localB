@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" role="img" aria-label="Trình tự xử lý một lượt chat và tra cứu RAG">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="620" fill="#FFFFFF"/>
+<line x1="100" y1="68" x2="100" y2="590" stroke="#888888" stroke-width="1.2" stroke-dasharray="5,5"/>
+<line x1="290" y1="68" x2="290" y2="590" stroke="#888888" stroke-width="1.2" stroke-dasharray="5,5"/>
+<line x1="480" y1="68" x2="480" y2="590" stroke="#888888" stroke-width="1.2" stroke-dasharray="5,5"/>
+<line x1="670" y1="68" x2="670" y2="590" stroke="#888888" stroke-width="1.2" stroke-dasharray="5,5"/>
+<line x1="860" y1="68" x2="860" y2="590" stroke="#888888" stroke-width="1.2" stroke-dasharray="5,5"/>
+<rect x="28" y="20" width="144" height="48" rx="6" fill="#EFEFEF" stroke="#111111" stroke-width="1.5"/>
+<text x="100.0" y="41.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Trình duyệt</text>
+<text x="100.0" y="57.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">(Web UI)</text>
+<rect x="218" y="20" width="144" height="48" rx="6" fill="#EFEFEF" stroke="#111111" stroke-width="1.5"/>
+<text x="290.0" y="41.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">FastAPI</text>
+<text x="290.0" y="57.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">(main.py)</text>
+<rect x="408" y="20" width="144" height="48" rx="6" fill="#EFEFEF" stroke="#111111" stroke-width="1.5"/>
+<text x="480.0" y="41.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">SQLite &amp;</text>
+<text x="480.0" y="57.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Snapshot</text>
+<rect x="598" y="20" width="144" height="48" rx="6" fill="#EFEFEF" stroke="#111111" stroke-width="1.5"/>
+<text x="670.0" y="41.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Agent &amp;</text>
+<text x="670.0" y="57.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Hybrid RAG</text>
+<rect x="788" y="20" width="144" height="48" rx="6" fill="#EFEFEF" stroke="#111111" stroke-width="1.5"/>
+<text x="860.0" y="41.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">llama.cpp</text>
+<text x="860.0" y="57.0" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">(:8080/81/82)</text>
+<polyline points="100,105 290,105" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="195" y="98" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">1. POST /api/sessions/{id}/chat (message)</text>
+<polyline points="290,145 480,145" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="385" y="138" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">2. Giữ run lock của session · Capture Snapshot · Đọc history (≤12 msg)</text>
+<polyline points="290,185 670,185" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="480" y="178" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">3. Khởi chạy Agent (dynamic_instructions + danh sách file ready)</text>
+<polyline points="670,225 860,225" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="765" y="218" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">4. Gửi prompt + lịch sử + schema 2 tool tới LLM (:8080)</text>
+<polyline points="860,265 670,265" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<text x="765" y="258" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">5. LLM yêu cầu gọi tool (get_document_overviews hoặc search_documents)</text>
+<polyline points="290,305 100,305" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<text x="195" y="298" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">6. SSE event: status (&quot;Đang tra cứu tài liệu.&quot;)</text>
+<polyline points="670,350 480,350" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="575" y="343" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">7. Đọc overview hoặc chạy BM25 + Vector trên Snapshot đã capture</text>
+<polyline points="670,395 860,395" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="765" y="388" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">8. Gọi Embed (:8081) + Rerank (:8082) → chọn tối đa 5 đoạn</text>
+<polyline points="670,445 860,445" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="765" y="438" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">9. Gửi kết quả tool (JSON kèm tên file &amp; số trang) về LLM (:8080)</text>
+<polyline points="860,490 100,490" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<text x="480" y="483" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">10. Stream từng đoạn chữ qua SSE (event: delta)</text>
+<polyline points="290,535 480,535" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="385" y="528" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">11. Chỉ commit lượt hoàn chỉnh vào SDK SQLiteSession</text>
+<polyline points="290,572 100,572" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<text x="195" y="565" text-anchor="middle" font-family="Inter, Roboto, Arial, sans-serif" font-size="11" fill="#111111" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">12. SSE event: done (hoặc cancelled / error nếu bị dừng)</text>
+</svg>
